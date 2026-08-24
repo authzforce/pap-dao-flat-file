@@ -191,8 +191,8 @@ https://google.github.io/styleguide/javaguide.html#s5.3-camel-case)
 ## 8.1.0
 ### Changed
 - Version of parent project (authzforce-ce-parent): 5.1.0:
-	- Project URL: https://tuleap.ow2.org/projects/authzforce -> https://authzforce.ow2.org
-	- GIT repository URL base: https://tuleap.ow2.org/plugins/git/authzforce -> https://gitlab.ow2.org/authzforce
+	- Project URL: `https://tuleap.ow2.org/projects/authzforce` -> `https://authzforce.ow2.org`
+	- GIT repository URL base: `https://tuleap.ow2.org/plugins/git/authzforce` -> `https://gitlab.ow2.org/authzforce`
 - Version of dependency authzforce-ce-core-pap-api: 6.4.0
 - Dependency authzforce-ce-core replaced with authzforce-ce-core-pdp-engine (authzforce-ce-core is now a multi-module project made of the core module `pdp-engine` and test utilities module `pdp-testutils`) with version 8.0.0
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2012-2024 THALES.
+ * Copyright (C) 2012-2026 THALES.
  *
  * This file is part of AuthzForce CE.
  *
@@ -177,6 +177,9 @@ public final class FlatFileBasedDomainsDao<VERSION_DAO_CLIENT extends PolicyVers
 		final SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
 		try
 		{
+			schemaFactory.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD,"");
+			schemaFactory.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+			schemaFactory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING,true);
 			DOMAIN_PROPERTIES_SCHEMA = schemaFactory.newSchema(ResourceUtils.getURL(DOMAIN_PROPERTIES_XSD_LOCATION));
 		}
 		catch (final FileNotFoundException e)
@@ -191,7 +194,7 @@ public final class FlatFileBasedDomainsDao<VERSION_DAO_CLIENT extends PolicyVers
 
 	private static final IllegalArgumentException INVALID_FEATURE_ID_EXCEPTION = new IllegalArgumentException("Invalid feature ID: undefined");
 
-	private static class ReadableDomainPropertiesImpl implements ReadableDomainProperties
+	private static final class ReadableDomainPropertiesImpl implements ReadableDomainProperties
 	{
 
 		private final String domainId;
@@ -227,7 +230,7 @@ public final class FlatFileBasedDomainsDao<VERSION_DAO_CLIENT extends PolicyVers
 
 	}
 
-	private static class PrpRwPropertiesImpl implements PrpRwProperties
+	private static final class PrpRwPropertiesImpl implements PrpRwProperties
 	{
 
 		private final int maxPolicyCount;
@@ -261,7 +264,7 @@ public final class FlatFileBasedDomainsDao<VERSION_DAO_CLIENT extends PolicyVers
 
 	}
 
-	private static class ReadablePdpPropertiesImpl implements ReadablePdpProperties
+	private static final class ReadablePdpPropertiesImpl implements ReadablePdpProperties
 	{
 
 		private final List<PdpFeature> features;
@@ -360,7 +363,7 @@ public final class FlatFileBasedDomainsDao<VERSION_DAO_CLIENT extends PolicyVers
 			this.extensionClass = extensionClass;
 		}
 
-		private static final Map<String, PdpFeatureType> ID_TO_FEATURE_MAP = Maps.uniqueIndex(Arrays.asList(PdpFeatureType.values()),
+		private static final Map<String, PdpFeatureType> ID_TO_FEATURE_MAP = Maps.uniqueIndex(Arrays.asList(values()),
 				input -> {
 					assert input != null;
 					return input.id;
@@ -399,7 +402,7 @@ public final class FlatFileBasedDomainsDao<VERSION_DAO_CLIENT extends PolicyVers
 
 		private static PdpCoreFeature fromId(final String id)
 		{
-			for (final PdpCoreFeature f : PdpCoreFeature.values())
+			for (final PdpCoreFeature f : values())
 			{
 				if (f.id.equals(id))
 				{
