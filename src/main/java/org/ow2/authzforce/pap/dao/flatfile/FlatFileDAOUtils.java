@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2012-2024 THALES.
+ * Copyright (C) 2012-2026 THALES.
  *
  * This file is part of AuthzForce CE.
  *
@@ -18,6 +18,7 @@
  */
 package org.ow2.authzforce.pap.dao.flatfile;
 
+import com.google.common.base.Preconditions;
 import oasis.names.tc.xacml._3_0.core.schema.wd_17.PolicySet;
 import org.ow2.authzforce.core.pap.api.dao.AuthzPolicy;
 import org.ow2.authzforce.core.pap.api.dao.JaxbXacmlAuthzPolicy;
@@ -103,8 +104,7 @@ public final class FlatFileDAOUtils
 	 */
 	public static String getPrefix(final Path file, final int filenameSuffixLength) throws IllegalArgumentException
 	{
-		assert file != null;
-
+		Preconditions.checkArgument(file != null, "Missing 'file' argument (undefined)");
 		final Path fileName = file.getFileName();
 		if (fileName == null)
 		{
