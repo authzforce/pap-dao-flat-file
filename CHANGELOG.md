@@ -3,7 +3,37 @@ All notable changes to this project are documented in this file following the [K
 
 Issues reported on [GitHub](https://github.com/authzforce/core/issues) are referenced in the form of `[GH-N]`, where N is the issue number. Issues reported on [OW2](https://jira.ow2.org/browse/AUTHZFORCE/) are mentioned in the form of `[OW2-N]`, where N is the issue number.
 
-# 15.0.0
+
+## 15.1.0
+### Changed
+- Upgraded parent project to 9.3.0
+- Upgraded dependencies:
+  * authzforce-ce-core-pdp-engine / authzforce-ce-core-pdp-io-xacml-json: 21.2.0
+    - authzforce-ce-core-pdp-api: 22.2.0
+      - authzforce-ce-xacml-model / authzforce-ce-pdp-ext-model: 9.3.0
+      - authzforce-ce-xacml-json-model: 4.2.0
+      - Saxon HE: 12.10
+      - Logback: 1.6.3
+      - Spring core: 7.0.9
+      - Jakarta Mail API: 2.1.5
+      - Guava: 33.5.0-jre
+    
+    - Logback: 1.5.32
+    - SLF4J API: 2.0.17
+    - JAXB Runtime: 4.0.6
+    
+  * authzforce-ce-core-pap-api: 13.1.0:
+    - org.json:json: 20250107
+    - spotbugs-annotations: 4.9.8
+
+  * Apache CXF: 4.2.3
+
+### Fixed
+- Bugfix: AttributeSelectors in a Target are rejected (error) even if Policy(Set)Defaults/XPathVersion properly declared before the Target
+- Bugfix: Bad regex for validating XACML dnsName values with a wildcard
+
+
+## 15.0.0
 ### Changed
 - Upgraded authzforce-ce-parent: 9.1.0:
   - **Migrated to Java 17** (as the minimum required JRE version from now on) and **JAXB 4.0.0** (javax.xml.bind packages replaced with jakarta.xml.bind)
