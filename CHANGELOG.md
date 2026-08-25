@@ -13,12 +13,10 @@ Issues reported on [GitHub](https://github.com/authzforce/core/issues) are refer
       - authzforce-ce-xacml-model / authzforce-ce-pdp-ext-model: 9.3.0
       - authzforce-ce-xacml-json-model: 4.2.0
       - Saxon HE: 12.10
-      - Logback: 1.6.3
       - Spring core: 7.0.9
       - Jakarta Mail API: 2.1.5
       - Guava: 33.5.0-jre
-    
-    - Logback: 1.5.32
+
     - SLF4J API: 2.0.17
     - JAXB Runtime: 4.0.6
     
